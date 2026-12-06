@@ -1,4 +1,5 @@
 {
+  "originHash" : "e7e2ce05ece8461d6f3efd41b432785e9c2f2fe4873b56d7378d14ad74a2908b",
   "pins" : [
     {
       "identity" : "minilexer",
@@ -6,9 +7,9 @@
       "location" : "https://github.com/LuizZak/MiniLexer.git",
       "state" : {
         "branch" : "master",
-        "revision" : "c614d432f1ef6873761d99141d4363a6d9b08d43"
+        "revision" : "9908c92c87248485b475ed4ad0acf3b8becd9f08"
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

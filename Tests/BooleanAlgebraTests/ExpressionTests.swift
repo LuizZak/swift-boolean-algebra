@@ -21,7 +21,7 @@ class ExpressionTests: XCTestCase {
 
     // MARK: Test internals
 
-    func assertDescription(_ expr: Expression, _ desc: String, line: UInt = #line) {
+    func assertDescription(_ expr: BooleanAlgebra.Expression, _ desc: String, line: UInt = #line) {
         XCTAssertEqual(expr.description, desc, line: line)
     }
 }

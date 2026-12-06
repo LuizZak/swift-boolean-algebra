@@ -144,7 +144,7 @@ class CommonTermCollector {
                 binary
                     .subExpressionsWithLocation(parent: path)
                     .filter { $0.0.discriminant == discriminant }
-            
+
             var presenceInTerms: [InternalRepresentation: Set<Int>] = [:]
 
             var operandIndex = 0
@@ -201,7 +201,7 @@ class CommonTermCollector {
         }
     }
 
-    /// Structure 
+    /// Structure
     struct DistributedTermsResult: Hashable, CustomStringConvertible {
         let terms: [Result]
 
@@ -245,7 +245,7 @@ internal extension Collection where Element: Collection {
 
         for el in self[startIndex] {
             let rem = self[self.index(after: startIndex)...].permute()
-            
+
             result.append(contentsOf: rem.map({ [el] + $0 }))
         }
 

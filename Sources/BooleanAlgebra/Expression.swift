@@ -1,5 +1,5 @@
 /// A boolean expression definition.
-public enum Expression: Hashable {
+public enum Expression: Hashable, Sendable {
     /// A variable expression.
     case variable(String)
 
@@ -36,7 +36,7 @@ public enum Expression: Hashable {
 
         case .or(let lhs, let rhs):
             return (lhs, rhs)
-        
+
         case .xor(let lhs, let rhs):
             return (lhs, rhs)
 
@@ -64,7 +64,7 @@ extension Expression: CustomStringConvertible {
 
         case .or(let lhs, let rhs):
             return "\(lhs) + \(rhs)"
-        
+
         case .xor(let lhs, let rhs):
             return "\(lhs) ^ \(rhs)"
 

@@ -13,7 +13,7 @@ public extension Expression {
 
         case .or(let lhs, let rhs):
             return try lhs.evaluate(variables: variables) || rhs.evaluate(variables: variables)
-        
+
         case .xor(let lhs, let rhs):
             let lhs = try lhs.evaluate(variables: variables)
             let rhs = try rhs.evaluate(variables: variables)

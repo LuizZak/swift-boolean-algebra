@@ -1,5 +1,5 @@
 /// A truth table generated from a boolean expression.
-public struct TruthTable: Hashable {
+public struct TruthTable: Hashable, Sendable {
     /// The expression for this truth table.
     public var expression: Expression
 
@@ -65,7 +65,7 @@ public struct TruthTable: Hashable {
 
         func padString(_ input: String, length: Int) -> String {
             var string: [String] = Array(repeating: " ", count: length / 2)
-            
+
             string.append(contentsOf: input.map(String.init(describing:)))
             string.append(contentsOf: Array(repeating: " ", count: length / 2))
 
@@ -113,7 +113,7 @@ public struct TruthTable: Hashable {
     }
 
     /// Represents a single row in a truth table.
-    public struct Row: Hashable {
+    public struct Row: Hashable, Sendable {
         /// The toggle values for each variable on this row.
         public var values: [Bool]
 

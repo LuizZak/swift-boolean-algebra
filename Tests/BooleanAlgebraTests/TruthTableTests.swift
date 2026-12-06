@@ -78,15 +78,15 @@ class TruthTableTests: XCTestCase {
     }
 
     // MARK: - Test internals
-    
-    func makeSut(from exp: Expression) -> TruthTable {
+
+    func makeSut(from exp: BooleanAlgebra.Expression) -> TruthTable {
         exp.generateTruthTable()
     }
 
     func makeSut(variables: [String], rows: [TruthTable.Row]) -> TruthTable {
         .init(expression: true, variables: variables, rows: rows)
     }
-    
+
     // Aliases for easier readability of table setups
     var I: Bool { return true }
     var O: Bool { return false }

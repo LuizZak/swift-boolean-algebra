@@ -4,7 +4,7 @@ import XCTest
 
 class ExpressionCanonicalizerTests: XCTestCase {
     func testCanonicalize() {
-        let exp: Expression = "d" + ("b" + "a")
+        let exp: BooleanAlgebra.Expression = "d" + ("b" + "a")
 
         let result = ExpressionCanonicalizer.canonicalize(exp)
 

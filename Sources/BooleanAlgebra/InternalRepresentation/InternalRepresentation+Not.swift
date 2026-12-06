@@ -82,7 +82,7 @@ extension InternalRepresentation {
         /// `self`.
         func replacingOperand(_ newOperand: InternalRepresentation) -> Self {
             operand = newOperand
-            
+
             return self
         }
     }

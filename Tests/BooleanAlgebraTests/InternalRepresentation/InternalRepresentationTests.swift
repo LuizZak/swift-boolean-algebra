@@ -29,13 +29,13 @@ class InternalRepresentationTests: XCTestCase {
 
     // MARK: - Test internals
 
-    func makeSut(_ exp: Expression) -> InternalRepresentation {
+    func makeSut(_ exp: BooleanAlgebra.Expression) -> InternalRepresentation {
         .from(exp)
     }
 
     func assertEqual(
         _ actual: InternalRepresentation?,
-        _ expected: Expression,
+        _ expected: BooleanAlgebra.Expression,
         line: UInt = #line
     ) {
 

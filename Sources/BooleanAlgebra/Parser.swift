@@ -2,49 +2,49 @@ import MiniLexer
 
 /// Parser for boolean expressions.
 /// Syntax:
-/// 
+///
 /// ```ANTLR
 /// expression
 ///   : expression-element
 ///   ;
-/// 
+///
 /// expression-element
 ///   : or-expression
 ///   ;
-/// 
+///
 /// or-expression
-///   : xor-expression (('|' | '+' | '∨') xor-expression)* // Note: '∨' is the unicode mathematical symbol, not the letter 'v'
+///   : xor-expression (('|' | '+' | '∨') or-expression)* // Note: '∨' is the unicode mathematical symbol, not the letter 'v'
 ///   ;
-/// 
+///
 /// xor-expression
-///   : and-expression (('^' | '⊕') and-expression)*
+///   : and-expression (('^' | '⊕') xor-expression)*
 ///   ;
-/// 
+///
 /// and-expression
-///   : not-expression (('&' | '*' | '∧') not-expression)* // Note: '∧' is the unicode mathematical symbol, not the diacritic '^'
+///   : not-expression (('&' | '*' | '∧') and-expression)* // Note: '∧' is the unicode mathematical symbol, not the diacritic '^'
 ///   ;
-/// 
+///
 /// not-expression
 ///   : '¬' variable
 ///   | '!' variable
 ///   | variable
 ///   ;
-/// 
+///
 /// variable
 ///   : identifier-token
 ///   | constant
 ///   | '(' expression-element ')'
 ///   ;
-/// 
+///
 /// constant
 ///   : '0'
 ///   | '1'
 ///   ;
-/// 
+///
 /// identifier-token
 ///   : alpha (alpha | digit)*
 ///   ;
-/// 
+///
 /// alpha: (a-z|A-Z)+ ;
 /// digit: (0-9)+ ;
 /// ```
@@ -55,8 +55,8 @@ public extension Parser {
     typealias Tokenizer = TokenizerLexer<FullToken<BooleanTokens>>
 
     /// ```ANTLR
-    /// expression:
-    ///   expression-element
+    /// expression
+    ///   : expression-element
     ///   ;
     /// ```
     static func parse(expression: String) throws -> Expression {
@@ -76,7 +76,7 @@ public extension Parser {
 
     /// ```ANTLR
     /// expression-element
-    ///   : and-expression
+    ///   : or-expression
     ///   ;
     /// ```
     static func parse(expressionElement lexer: Tokenizer) throws -> Expression {
@@ -85,15 +85,15 @@ public extension Parser {
 
     /// ```ANTLR
     /// or-expression
-    ///   : xor-expression (('|' | '+' | '∨') xor-expression)* // Note: '∨' is the unicode mathematical symbol, not the letter 'v'
+    ///   : xor-expression (('|' | '+' | '∨') or-expression)* // Note: '∨' is the unicode mathematical symbol, not the letter 'v'
     ///   ;
     /// ```
     static func parse(orExpression lexer: Tokenizer) throws -> Expression {
         let lhs = try parse(xorExpression: lexer)
-        
+
         if lexer.consumeToken(ifTypeIs: .or) != nil {
             let rhs = try parse(orExpression: lexer)
-            
+
             return .or(lhs, rhs)
         }
 
@@ -102,15 +102,15 @@ public extension Parser {
 
     /// ```ANTLR
     /// xor-expression
-    ///   : and-expression (('^' | '⊕') and-expression)*
+    ///   : and-expression (('^' | '⊕') xor-expression)*
     ///   ;
     /// ```
     static func parse(xorExpression lexer: Tokenizer) throws -> Expression {
         let lhs = try parse(andExpression: lexer)
-        
+
         if lexer.consumeToken(ifTypeIs: .xor) != nil {
             let rhs = try parse(xorExpression: lexer)
-            
+
             return .xor(lhs, rhs)
         }
 
@@ -119,7 +119,7 @@ public extension Parser {
 
     /// ```ANTLR
     /// and-expression
-    ///   : not-expression (('&' | '*' | '∧') not-expression)* // Note: '∧' is the unicode mathematical symbol, not the diacritic '^'
+    ///   : not-expression (('&' | '*' | '∧') and-expression)* // Note: '∧' is the unicode mathematical symbol, not the diacritic '^'
     ///   ;
     /// ```
     static func parse(andExpression lexer: Tokenizer) throws -> Expression {
@@ -146,7 +146,7 @@ public extension Parser {
 
             return .not(value)
         }
-        
+
         return try parse(variableExpression: lexer)
     }
 
@@ -156,11 +156,11 @@ public extension Parser {
     ///   | constant
     ///   | '(' expression-element ')'
     ///   ;
-    /// 
+    ///
     /// identifier-token
     ///   : alpha (alpha | digit)*
     ///   ;
-    /// 
+    ///
     /// alpha: (a-z|A-Z)+ ;
     /// digit: (0-9)+ ;
     /// ```
@@ -168,7 +168,7 @@ public extension Parser {
         if let token = lexer.consumeToken(ifTypeIs: .identifier) {
             return .variable(String(token.value))
         }
-        
+
         if lexer.consumeToken(ifTypeIs: .leftParens) != nil {
             let element = try parse(expressionElement: lexer)
 
@@ -193,12 +193,13 @@ public extension Parser {
         if lexer.consumeToken(ifTypeIs: .constantFalse) != nil {
             return .false
         }
-        
+
         throw lexer.lexer.syntaxError("Expected identifier, parenthesized, or constant boolean expression")
     }
 }
 
 public enum BooleanTokens: TokenProtocol {
+    nonisolated(unsafe)
     private static let identifierGrammar: GrammarRule = .letter + (.letter | .digit)*
 
     case identifier

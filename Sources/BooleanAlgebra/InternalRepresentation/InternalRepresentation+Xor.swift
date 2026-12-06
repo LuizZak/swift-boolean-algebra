@@ -20,7 +20,7 @@ extension InternalRepresentation {
                     newOperands.append(e.flattened())
                 }
             }
-            
+
             return Xor(operands: newOperands.copyIfParented())
         }
 

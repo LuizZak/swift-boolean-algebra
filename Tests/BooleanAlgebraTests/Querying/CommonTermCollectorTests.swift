@@ -4,9 +4,9 @@ import XCTest
 
 class CommonTermCollectorTests: XCTestCase {
     func testTerms_twoTerms_simple_notCommon() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             "a" * "b"
-        
+
         let sut = makeSut(expression)
         let result = sut.terms()
 
@@ -21,9 +21,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testTerms_twoTerms_simple_common() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             "a" * "b" * "a"
-        
+
         let sut = makeSut(expression)
         let result = sut.terms()
 
@@ -41,9 +41,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testTerms_twoTerms_compound() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             "a" * ("b" + "c")
-        
+
         let sut = makeSut(expression)
         let result = sut.terms()
 
@@ -58,9 +58,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMinimalTerms_twoTerms_simple_notCommon() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             "a" * "b"
-        
+
         let sut = makeSut(expression)
         let result = sut.minimalTerms()
 
@@ -68,9 +68,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMinimalTerms_twoTerms_simple_common() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             "a" * "a"
-        
+
         let sut = makeSut(expression)
         let result = sut.minimalTerms()
 
@@ -84,9 +84,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMinimalTerms_threeTerms_simple_common() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             "a" * "b" * "a"
-        
+
         let sut = makeSut(expression)
         let result = sut.minimalTerms()
 
@@ -100,9 +100,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testCompoundTerms_twoTerm_disjunction() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" * "b") + ("a" * "c")
-        
+
         let sut = makeSut(expression)
         let result = sut.compoundTerms()
 
@@ -116,9 +116,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testCompoundTerms_threeTerms_disjunction() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" * "b") + ("a" * "c") + ("d" + "e")
-        
+
         let sut = makeSut(expression)
         let result = sut.compoundTerms()
 
@@ -132,9 +132,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMaximalCompoundTerms_twoTerm_conjunction() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" + "b") * ("a" + "c")
-        
+
         let sut = makeSut(expression)
         let result = sut.maximalCompoundTerms()
 
@@ -148,9 +148,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMaximalCompoundTerms_twoTerm_disjunction() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" * "b") + ("a" * "c")
-        
+
         let sut = makeSut(expression)
         let result = sut.maximalCompoundTerms()
 
@@ -164,9 +164,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMaximalCompoundTerms_threeTerms_disjunction_notCommon_compound() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" * "b") + ("a" * "c") + ("d" * "e")
-        
+
         let sut = makeSut(expression)
         let result = sut.maximalCompoundTerms()
 
@@ -174,9 +174,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMaximalCompoundTerms_threeTerms_disjunction_notCommon_simple() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" * "b") + ("a" * "c") + "d"
-        
+
         let sut = makeSut(expression)
         let result = sut.maximalCompoundTerms()
 
@@ -184,9 +184,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testMaximalCompoundTerms_threeTerms_disjunction_mismatchedTypes() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" * "b") + ("a" * "c") + ("d" + "e")
-        
+
         let sut = makeSut(expression)
         let result = sut.maximalCompoundTerms()
 
@@ -194,9 +194,9 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     func testDistributedTerms_twoTerms_distinct_conjunction() {
-        let expression: Expression =
+        let expression: BooleanAlgebra.Expression =
             ("a" + "b") * ("c" + "d")
-        
+
         let sut = makeSut(expression)
         let result = sut.distributedTerms()
 
@@ -261,8 +261,8 @@ class CommonTermCollectorTests: XCTestCase {
     }
 
     // MARK: - Test internals
-    
-    func makeSut(_ exp: Expression) -> CommonTermCollector {
+
+    func makeSut(_ exp: BooleanAlgebra.Expression) -> CommonTermCollector {
         let internalRepresentation = InternalRepresentation.from(exp).flattened()
 
         guard let binary = internalRepresentation as? InternalRepresentation.Binary else {
@@ -279,7 +279,7 @@ class CommonTermCollectorTests: XCTestCase {
         .init(terms: terms)
     }
 
-    func makeResultEntry(_ exp: Expression, _ locations: [InternalRepresentation.ExpressionPath]) -> CommonTermCollector.Result {
+    func makeResultEntry(_ exp: BooleanAlgebra.Expression, _ locations: [InternalRepresentation.ExpressionPath]) -> CommonTermCollector.Result {
         .init(term: InternalRepresentation.from(exp), locations: locations)
     }
 

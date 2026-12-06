@@ -42,7 +42,7 @@ extension InternalRepresentation {
     enum VisitResult {
         /// Requests that the walk walk through sub expressions in an expression.
         case visitSubExpressions
-        
+
         /// Requests that the walk ignore sub expressions in an expression.
         case ignoreSubExpressions
 

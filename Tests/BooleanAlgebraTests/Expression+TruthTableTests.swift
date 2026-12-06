@@ -3,9 +3,9 @@ import XCTest
 @testable import BooleanAlgebra
 
 class Expression_TruthTableTests: XCTestCase {
-    
+
     func testGenerateTruthTable_oneTerm() {
-        let sut: Expression = "a" + ¬"a"
+        let sut: BooleanAlgebra.Expression = "a" + ¬"a"
 
         let result = sut.generateTruthTable()
         let expected = TruthTable(
@@ -20,7 +20,7 @@ class Expression_TruthTableTests: XCTestCase {
     }
 
     func testGenerateTruthTable_twoTerms() {
-        let sut: Expression = ("a" * ¬"b") + ¬"a"
+        let sut: BooleanAlgebra.Expression = ("a" * ¬"b") + ¬"a"
 
         let result = sut.generateTruthTable()
         let expected = TruthTable(
@@ -38,7 +38,7 @@ class Expression_TruthTableTests: XCTestCase {
 
     func testGenerateTruthTable_threeTerms() {
         // Boolean algebra expression for the carry term of a one-bit full adder.
-        let sut: Expression = ("a" * "b" * ¬"c") + ("a" * ¬"b" * "c") + (¬"a" * "b" * "c") + ("a" * "b" * "c")
+        let sut: BooleanAlgebra.Expression = ("a" * "b" * ¬"c") + ("a" * ¬"b" * "c") + (¬"a" * "b" * "c") + ("a" * "b" * "c")
 
         let result = sut.generateTruthTable()
         let expected = TruthTable(
@@ -60,7 +60,7 @@ class Expression_TruthTableTests: XCTestCase {
 
     func testGenerateTruthTable_threeTerms_exclusiveDisjunction() {
         // Boolean algebra expression for the sum term of a one-bit full adder.
-        let sut: Expression = "a" ^ "b" ^ "c"
+        let sut: BooleanAlgebra.Expression = "a" ^ "b" ^ "c"
 
         let result = sut.generateTruthTable()
         let expected = TruthTable(

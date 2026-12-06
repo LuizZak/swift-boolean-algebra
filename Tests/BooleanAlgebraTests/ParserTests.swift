@@ -158,7 +158,7 @@ class ParserTests: XCTestCase {
 
     // MARK: Test internals
 
-    private func assertParse(_ input: String, expected: Expression, line: UInt = #line) throws {
+    private func assertParse(_ input: String, expected: BooleanAlgebra.Expression, line: UInt = #line) throws {
         let result = try tryParse(input: input, parser: Parser.parse(expression:))
 
         XCTAssertEqual(result, expected, line: line)

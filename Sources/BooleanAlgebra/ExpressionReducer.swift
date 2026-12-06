@@ -12,12 +12,11 @@ public class ExpressionReducer {
     var path: ExpressionPath
     var didWork = false
 
-    public init(_ expression: Expression) {
-        querier = ExpressionQuerier(
-            expression: ExpressionCanonicalizer.canonicalizeInternal(expression),
-            parent: .root
+    convenience public init(_ expression: Expression) {
+        self.init(
+            ExpressionCanonicalizer.canonicalizeInternal(expression),
+            path: .root
         )
-        path = .root
     }
 
     init(_ expression: InternalRepresentation, path: ExpressionPath) {
@@ -136,7 +135,7 @@ public class ExpressionReducer {
         }
     }
 
-    /// a ^ b = (a + b) * !(a * b)
+    /// a ^ b = (a + b) * ¬(a * b)
     func expandExclusiveDisjunction() {
         guard !didWork else { return }
         guard let exp = expression as? InternalRepresentation.Xor else { return }
@@ -159,7 +158,7 @@ public class ExpressionReducer {
     func doubleNegation() {
         guard !didWork else { return }
         guard let exp = expression as? InternalRepresentation.Not else { return }
-        
+
         if let inner = exp.operand as? InternalRepresentation.Not {
             querier.remove(at: path, placeholder: inner.operand.copy())
             reportDidWork()
@@ -170,7 +169,7 @@ public class ExpressionReducer {
     func negationOfConstant() {
         guard !didWork else { return }
         guard let exp = expression as? InternalRepresentation.Not else { return }
-        
+
         if let inner = exp.operand as? InternalRepresentation.Constant {
             querier.remove(at: path, placeholder: inner == .true ? .false : .true)
             reportDidWork()
@@ -409,7 +408,7 @@ public class ExpressionReducer {
     ///  1a = a  | 0 + a = a
     func identityLaw() {
         guard !didWork else { return }
-        
+
         switch expression {
         case let exp as InternalRepresentation.And where exp.contains(.true):
             querier.replace(at: path, with: .and(exp.operands.filter({ $0 != .true })))
@@ -429,7 +428,7 @@ public class ExpressionReducer {
     ///  0a = 0  | 1 + a = 1
     func nullLaw() {
         guard !didWork else { return }
-        
+
         switch expression {
         case let exp as InternalRepresentation.And where exp.contains(.false):
             querier.replace(at: path, with: .false)
@@ -449,7 +448,7 @@ public class ExpressionReducer {
     ///  a¬a = 0 | a + ¬a = 1
     func inverseLaw() {
         guard !didWork else { return }
-        
+
         switch expression {
         case let exp as InternalRepresentation.And:
             for e in exp.operands {
@@ -479,7 +478,7 @@ public class ExpressionReducer {
     ///  a(a + b) = a | a + ab = a
     func absorptionLaw() {
         guard !didWork else { return }
-        
+
         switch expression {
         case let exp as InternalRepresentation.And:
             for (i, e) in exp.operands.enumerated() {

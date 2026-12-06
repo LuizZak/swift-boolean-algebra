@@ -8,7 +8,7 @@ public extension Expression {
     ///
     /// Complexity: O(2^n)
     func generateTruthTable() -> TruthTable {
-        let variables = variables().sorted(by: { $0.lexicographicallyPrecedes($1) })        
+        let variables = variables().sorted(by: { $0.lexicographicallyPrecedes($1) })
         var rows: [TruthTable.Row] = []
 
         let totalVariations = 2 << (variables.count - 1)

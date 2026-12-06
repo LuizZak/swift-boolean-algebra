@@ -4,7 +4,7 @@ import XCTest
 
 class Expression_EvaluateTests: XCTestCase {
     func testEvaluate_conjunction() throws {
-        let expr: Expression = "a" * "b"
+        let expr: BooleanAlgebra.Expression = "a" * "b"
 
         XCTAssertFalse(try expr.evaluate(variables: ["a": false, "b": false]))
         XCTAssertFalse(try expr.evaluate(variables: ["a": true, "b": false]))
@@ -13,7 +13,7 @@ class Expression_EvaluateTests: XCTestCase {
     }
 
     func testEvaluate_exclusiveDisjunction() throws {
-        let expr: Expression = "a" ^ "b"
+        let expr: BooleanAlgebra.Expression = "a" ^ "b"
 
         XCTAssertFalse(try expr.evaluate(variables: ["a": false, "b": false]))
         XCTAssertTrue(try expr.evaluate(variables: ["a": true, "b": false]))
@@ -22,7 +22,7 @@ class Expression_EvaluateTests: XCTestCase {
     }
 
     func testEvaluate_disjunction() throws {
-        let expr: Expression = "a" + "b"
+        let expr: BooleanAlgebra.Expression = "a" + "b"
 
         XCTAssertFalse(try expr.evaluate(variables: ["a": false, "b": false]))
         XCTAssertTrue(try expr.evaluate(variables: ["a": true, "b": false]))
@@ -31,25 +31,25 @@ class Expression_EvaluateTests: XCTestCase {
     }
 
     func testEvaluate_negate() throws {
-        let expr: Expression = !"a"
+        let expr: BooleanAlgebra.Expression = !"a"
 
         XCTAssertFalse(try expr.evaluate(variables: ["a": true]))
     }
 
     func testEvaluate_variable() throws {
-        let expr: Expression = "a"
+        let expr: BooleanAlgebra.Expression = "a"
 
         XCTAssertTrue(try expr.evaluate(variables: ["a": true]))
     }
 
     func testEvaluate_variable_throwsErrorOnUndefined() throws {
-        let expr: Expression = "a"
+        let expr: BooleanAlgebra.Expression = "a"
 
         XCTAssertThrowsError(try expr.evaluate(variables: [:]))
     }
 
     func testEvaluate_parenthesized() throws {
-        let expr: Expression = .parenthesized("a" + "b") * "c"
+        let expr: BooleanAlgebra.Expression = .parenthesized("a" + "b") * "c"
 
         XCTAssertFalse(try expr.evaluate(variables: ["a": false, "b": false, "c": false]))
         XCTAssertFalse(try expr.evaluate(variables: ["a": true, "b": false, "c": false]))
@@ -62,13 +62,13 @@ class Expression_EvaluateTests: XCTestCase {
     }
 
     func testEvaluate_constantTrue() throws {
-        let expr: Expression = true
+        let expr: BooleanAlgebra.Expression = true
 
         XCTAssertTrue(try expr.evaluate(variables: [:]))
     }
 
     func testEvaluate_constantFalse() throws {
-        let expr: Expression = false
+        let expr: BooleanAlgebra.Expression = false
 
         XCTAssertFalse(try expr.evaluate(variables: [:]))
     }

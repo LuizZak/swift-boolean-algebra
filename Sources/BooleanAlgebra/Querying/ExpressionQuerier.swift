@@ -1,4 +1,4 @@
-/// Utility class for performing queries of substructures and mutations of 
+/// Utility class for performing queries of substructures and mutations of
 /// `InternalRepresentation` expressions.
 class ExpressionQuerier {
     var expression: InternalRepresentation
@@ -185,10 +185,10 @@ class ExpressionQuerier {
     /// with one operand and negation expressions are removed recursively, until
     /// the root of the expression is reached, at which point if no parent is found,
     /// the expression is left in an invalid state.
-    /// 
+    ///
     /// Does not remove anything if `location == .root`.
     ///
-    /// The 
+    /// The
     ///
     /// - precondition: `location` is a valid keypath within `expression`.
     func removeRecursive(at location: InternalRepresentation.ExpressionPath) {
@@ -199,10 +199,10 @@ class ExpressionQuerier {
     /// If the removal can occur without creating invalid syntax (i.e. an operand
     /// of a >2 binary expression chain), the item is removed, otherwise, it is
     /// replaced with `placeholder`.
-    /// 
+    ///
     /// Does not remove anything if `location == \.self`.
     ///
-    /// The 
+    /// The
     ///
     /// - precondition: `location` is a valid keypath within `expression`.
     func remove(at location: InternalRepresentation.ExpressionPath, placeholder: InternalRepresentation) {
@@ -215,7 +215,7 @@ class ExpressionQuerier {
     }
 
     /// Returns `true` if `lhs` and `rhs` are equivalent under certain modes.
-    /// 
+    ///
     /// - `EquivalenceMode.identityEquivalence`: Expressions are equivalent under
     /// identity equality operator `===`.
     /// - `EquivalenceMode.layoutEquivalent`: Expressions are equivalent down to
@@ -230,7 +230,7 @@ class ExpressionQuerier {
         _ rhs: InternalRepresentation,
         mode: EquivalenceMode
     ) -> Bool {
-        
+
         switch mode {
         case .identityEquivalent:
             return lhs === rhs

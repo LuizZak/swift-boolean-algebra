@@ -244,8 +244,8 @@ class ExpressionReducerTests: XCTestCase {
     // MARK: Test internals
 
     func runReduce(
-        _ input: Expression,
-        expected: Expression,
+        _ input: BooleanAlgebra.Expression,
+        expected: BooleanAlgebra.Expression,
         line: UInt = #line
     ) {
         let sut = makeSut(input)
@@ -273,8 +273,8 @@ class ExpressionReducerTests: XCTestCase {
     }
 
     func runReduceStep(
-        _ input: Expression,
-        expected: Expression,
+        _ input: BooleanAlgebra.Expression,
+        expected: BooleanAlgebra.Expression,
         step: (ExpressionReducer) -> () -> Void,
         line: UInt = #line
     ) {
@@ -293,18 +293,18 @@ class ExpressionReducerTests: XCTestCase {
         }
 
         XCTAssertEqual(resultCanonical, expectedCanonical, line: line)
-        
+
         if resultCanonical != expectedCanonical && resultCanonical.description == expectedCanonical.description {
             print("Result:  ", resultCanonical.debugDescription)
             print("Expected:", expectedCanonical.debugDescription)
         }
     }
 
-    func makeSut(_ expression: Expression) -> ExpressionReducer {
+    func makeSut(_ expression: BooleanAlgebra.Expression) -> ExpressionReducer {
         ExpressionReducer(expression)
     }
 
-    func parse(_ expString: String) throws -> Expression {
+    func parse(_ expString: String) throws -> BooleanAlgebra.Expression {
         try Parser.parse(expression: expString)
     }
 }

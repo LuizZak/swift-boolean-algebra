@@ -35,16 +35,16 @@ extension InternalRepresentation {
 
         var description: String {
             switch self {
-            case .and(let parent, let operand): 
+            case .and(let parent, let operand):
                 return ".and(\(parent), \(operand))"
 
             case .xor(let parent, let operand):
                 return ".xor(\(parent), \(operand))"
 
-            case .or(let parent, let operand): 
+            case .or(let parent, let operand):
                 return ".or(\(parent), \(operand))"
 
-            case .not(let parent): 
+            case .not(let parent):
                 return ".not(\(parent))"
 
             case .root:

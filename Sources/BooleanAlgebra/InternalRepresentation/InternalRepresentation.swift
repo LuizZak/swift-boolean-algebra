@@ -35,7 +35,7 @@ internal class InternalRepresentation: Hashable, Comparable, CustomStringConvert
 
             case .or(_, let operand):
                 next = current.asOr?.operands[operand]
-            
+
             case .not(_):
                 next = current.asNot?.operand
             }
@@ -176,7 +176,7 @@ internal class InternalRepresentation: Hashable, Comparable, CustomStringConvert
             }
 
             return replaceBinary(exp, operand, innerPath)
-        
+
         case .not(_):
             guard let exp = self.asNot else {
                 assertionFailure("path \(path) does not exist?")
@@ -197,13 +197,13 @@ internal class InternalRepresentation: Hashable, Comparable, CustomStringConvert
     /// If the path does not exist within `self`, an unmodified copy of `self`
     /// is returned.
     /// If the path is simply `root`, `nil` is returned.
-    /// 
+    ///
     /// Removing the only operand of a binary expression, or the operand of a
     /// negation expression, results in `nil`.
-    /// 
+    ///
     /// Removing the second operand of a two-term binary expression returns
     /// the other expression.
-    /// 
+    ///
     /// Removing an operand from a binary expression with more than two terms
     /// removes the term and returns the resulting binary expression.
     func removing(at path: ExpressionPath) -> InternalRepresentation? {
@@ -258,7 +258,7 @@ internal class InternalRepresentation: Hashable, Comparable, CustomStringConvert
             }
 
             return removeOperand(exp, operand, innerPath)
-        
+
         case .not(_):
             guard let exp = self.asNot else {
                 assertionFailure("path \(path) does not exist?")
